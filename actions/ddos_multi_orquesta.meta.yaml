@@ -1,0 +1,26 @@
+name: ddos_multi_orquesta
+runner_type: orquesta
+entry_point: workflows/ddos_multi_orquesta.yaml
+description: Automated HTTP DDoS response workflow
+
+parameters:
+
+  src_ips:
+    type: array
+    required: true
+    description: List of attacker source IPs
+
+  severity:
+    type: integer
+    required: true
+    description: Wazuh alert severity
+
+  victim_port:
+    type: integer
+    required: true
+    description: Target port under attack
+
+  victim_host:
+    type: string
+    required: true
+    description: Victim host where mitigation will run

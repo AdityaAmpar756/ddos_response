@@ -1,0 +1,10 @@
+name: enrich_ip
+runner_type: python-script
+entry_point: scripts/enrich_ip.py
+pack: ddos_response
+
+parameters:
+
+  ip:
+    type: string
+    required: true

@@ -1,0 +1,12 @@
+name: normalize_ips
+runner_type: python-script
+entry_point: scripts/normalize_ips.py
+pack: ddos_response
+
+parameters:
+
+  src_ips:
+    type: array
+    items:
+      type: string
+    required: true

@@ -1,0 +1,78 @@
+version: 1.0
+
+description: Multi-source HTTP DDoS mitigation workflow
+
+input:
+  - src_ips
+  - victim_host
+  - severity
+  - victim_port
+
+vars:
+  - enrich_concurrency: 10
+  - score_concurrency: 10
+
+tasks:
+
+  normalize_ips:
+    action: ddos_response.normalize_ips
+    input:
+      src_ips: <% ctx().src_ips %>
+
+    next:
+      - when: <% succeeded() %>
+        do: enrich_ips
+
+
+  enrich_ips:
+    with:
+      items: <% task(normalize_ips).result.result %>
+      concurrency: <% ctx().enrich_concurrency %>
+
+    action: ddos_response.enrich_ip
+
+    input:
+      ip: <% item() %>
+
+    next:
+      - when: <% succeeded() %>
+        do: calculate_risk
+
+
+  calculate_risk:
+    with:
+      items: <% task(enrich_ips).result.items %>
+      concurrency: <% ctx().score_concurrency %>
+
+    action: ddos_response.calculate_risk
+
+    input:
+      ip_data: <% item().result.result %>
+      severity: <% ctx().severity %>
+      port: <% ctx().victim_port %>
+
+    next:
+      - when: <% succeeded() %>
+        publish:
+          - results_list: <% task(calculate_risk).result.items.select($.result.result) %>
+        do: execute_mitigation
+
+
+  execute_mitigation:
+    action: ddos_response.execute_mitigation
+
+    input:
+      results: <% ctx().results_list %>
+      victim_host: <% ctx().victim_host %>
+
+    next:
+      - when: <% succeeded() %>
+        do: finalize_report
+
+
+  finalize_report:
+    action: core.echo
+
+    input:
+      message: "DDoS mitigation workflow completed"
+

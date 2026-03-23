@@ -1,0 +1,13 @@
+name: execute_mitigation
+runner_type: python-script
+entry_point: scripts/execute_mitigation.py
+description: Execute mitigation decisions for multiple IPs
+
+parameters:
+  results:
+    type: array
+    required: true
+
+  victim_host:
+    type: string
+    required: true

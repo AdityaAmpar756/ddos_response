@@ -1,0 +1,18 @@
+name: calculate_risk
+runner_type: python-script
+entry_point: scripts/calculate_risk.py
+pack: ddos_response
+
+parameters:
+
+  ip_data:
+    type: object
+    required: true
+
+  severity:
+    type: integer
+    required: true
+
+  port:
+    type: integer
+    required: true

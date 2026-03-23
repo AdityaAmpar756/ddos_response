@@ -1,0 +1,16 @@
+severity_weight:
+  type: integer
+  default: 2
+
+reputation_weight:
+  type: integer
+  default: 3
+
+critical_ports:
+  type: array
+  items:
+    type: integer
+  default:
+    - 22
+    - 80
+    - 443
